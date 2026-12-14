@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
         - name: devices
-          image: ghcr.io/lopato12/devices:c15a08774a58811e35a194182f233fd4ad7dfba2
+          image: ghcr.io/lopato12/devices:broken-tag
           imagePullPolicy: Always
           ports:
             - name: http
