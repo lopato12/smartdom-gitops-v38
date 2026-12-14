@@ -3,7 +3,7 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 APP_NAME = os.getenv("APP_NAME", "devices")
-APP_VERSION = os.getenv("APP_VERSION", "v1.0.0")
+APP_VERSION = os.getenv("APP_VERSION", "v1.1.0")
 PORT = int(os.getenv("PORT", "8118"))
 
 DEVICES = [
