@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devices
+  namespace: gitops38
+  labels:
+    app: devices
+    org.bstu.course: RSIOT
+    org.bstu.variant: "38"
+    org.bstu.slug: "230236-v38"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devices
+  template:
+    metadata:
+      labels:
+        app: devices
+        org.bstu.course: RSIOT
+        org.bstu.variant: "38"
+        org.bstu.slug: "230236-v38"
+    spec:
+      containers:
+        - name: devices
+          image: ghcr.io/lopato12/devices:initial
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8118
+          envFrom:
+            - configMapRef:
+                name: devices-config
+          env:
+            - name: PORT
+              value: "8118"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8118
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8118
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
